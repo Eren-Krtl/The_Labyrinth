@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cuyvh61fq4ir5"]
+
+[ext_resource type="Script" uid="uid://bkqse7mbf6avq" path="res://scripts/crank_logic.gd" id="1_66x42"]
+[ext_resource type="Texture2D" uid="uid://3w6gqcaxsy8b" path="res://sprites/crank.png" id="1_bktix"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y75q1"]
+radius = 75.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bktix")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_66x42"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y75q1"]
+gradient = SubResource("Gradient_66x42")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8759223, 0.16066957)
+
+[node name="Crank" type="CharacterBody2D" unique_id=1924110143]
+script = ExtResource("1_66x42")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=322583774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2135972081]
+shape = SubResource("CircleShape2D_y75q1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=45802698]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_y75q1")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=153623945]
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_y75q1")
+texture_scale = 20.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
