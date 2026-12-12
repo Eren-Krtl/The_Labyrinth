@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GV="*uid://cr0easfjl0ggb"
 GP="*uid://db4pdxlr6gdtr"
+GE="*uid://ditymh43n871d"
 
 [display]
 
@@ -26,6 +27,10 @@ window/size/viewport_width=900
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [file_customization]
 

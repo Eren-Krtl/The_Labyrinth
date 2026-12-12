@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://djfo70p21gwrh" path="res://scripts/enemy/will_logic.gd" id="1_a0vhx"]
 [ext_resource type="Texture2D" uid="uid://c7tvvj6n72hnm" path="res://icon.svg" id="2_4r1fm"]
-[ext_resource type="Script" uid="uid://dafs4qn33tah6" path="res://scripts/enemy/states/state_manager.gd" id="3_d4cdg"]
+[ext_resource type="Script" uid="uid://snu2ptc7n4ko" path="res://scripts/enemy/state_machine_logic.gd" id="3_on7ry"]
+[ext_resource type="Script" uid="uid://c6rop8b65y1tr" path="res://scripts/enemy/states/idle.gd" id="4_on7ry"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
 animations = [{
@@ -22,7 +23,13 @@ script = ExtResource("1_a0vhx")
 sprite_frames = SubResource("SpriteFrames_y75q1")
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1886195877]
+position = Vector2(0, 2)
+script = ExtResource("3_on7ry")
 
-[node name="Idle" type="Node2D" parent="StateMachine" unique_id=834815739]
-script = ExtResource("3_d4cdg")
+[node name="idle" type="Node" parent="StateMachine" unique_id=1861736643]
+script = ExtResource("4_on7ry")
 metadata/_custom_type_script = "uid://dafs4qn33tah6"
+
+[node name="NavigationAgent" type="NavigationAgent2D" parent="." unique_id=1993397192]
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 1, 1)

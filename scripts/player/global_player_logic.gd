@@ -18,4 +18,3 @@ func flicker_lights():
 	await get_tree().create_timer(0.1).timeout
 	SurroundLight.enabled = true
 	Flashlight.enabled = true
-
