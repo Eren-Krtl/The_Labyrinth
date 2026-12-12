@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The_Labyrinth"
-run/main_scene="uid://b3ux0344n3iak"
+run/main_scene="res://mainmenu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
