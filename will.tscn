@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c7tvvj6n72hnm" path="res://icon.svg" id="2_4r1fm"]
 [ext_resource type="Script" uid="uid://snu2ptc7n4ko" path="res://scripts/enemy/state_machine_logic.gd" id="3_on7ry"]
 [ext_resource type="Script" uid="uid://c6rop8b65y1tr" path="res://scripts/enemy/states/idle.gd" id="4_on7ry"]
+[ext_resource type="Script" uid="uid://cwbjayu05c148" path="res://scripts/enemy/states/float.gd" id="5_eacey"]
+[ext_resource type="AudioStream" uid="uid://ohawd6542ipa" path="res://sound/normal_music.mp3" id="6_77qs0"]
+[ext_resource type="AudioStream" uid="uid://vnw8x5conar7" path="res://sound/chase_music.mp3" id="6_ehj02"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
 animations = [{
@@ -30,6 +33,17 @@ script = ExtResource("3_on7ry")
 script = ExtResource("4_on7ry")
 metadata/_custom_type_script = "uid://dafs4qn33tah6"
 
+[node name="float" type="Node" parent="StateMachine" unique_id=368160351]
+script = ExtResource("5_eacey")
+metadata/_custom_type_script = "uid://dafs4qn33tah6"
+
 [node name="NavigationAgent" type="NavigationAgent2D" parent="." unique_id=1993397192]
 debug_enabled = true
 debug_path_custom_color = Color(1, 0, 1, 1)
+
+[node name="NormalMusic" type="AudioStreamPlayer" parent="." unique_id=966882372]
+stream = ExtResource("6_77qs0")
+
+[node name="ChaseMusic" type="AudioStreamPlayer" parent="." unique_id=217704762]
+stream = ExtResource("6_ehj02")
+volume_db = 10.0

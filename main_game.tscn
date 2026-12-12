@@ -154,6 +154,6 @@ color = Color(0, 0, 0, 1)
 position = Vector2(160, 755)
 
 [node name="Will" parent="." unique_id=371637789 instance=ExtResource("7_f52ns")]
-position = Vector2(-206, -703)
+position = Vector2(46, 375)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=640089690]

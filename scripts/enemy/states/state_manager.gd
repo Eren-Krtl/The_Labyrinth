@@ -1,9 +1,10 @@
 extends Node
 class_name State
 
-@onready var Self = GE.Enemy
-@onready var NavAgent = GE.NavAgent
-@onready var Player = GP.Player
+@onready var Self:CharacterBody2D = GE.Enemy
+@onready var NavAgent:NavigationAgent2D = GE.NavAgent
+@onready var Player:CharacterBody2D = GP.Player
+@onready var StateMachine:Node2D
 
 func _physics_process(delta: float) -> void:
 	if(Self == null):
@@ -12,6 +13,8 @@ func _physics_process(delta: float) -> void:
 		NavAgent = GE.NavAgent
 	if(Player == null):
 		Player = GP.Player
+	if(Self != null && StateMachine == null):
+		StateMachine = Self.get_node("StateMachine")
 
 func Ready():
 	pass
