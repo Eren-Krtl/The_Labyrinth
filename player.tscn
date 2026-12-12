@@ -188,6 +188,7 @@ texture_progress = SubResource("GradientTexture2D_jlujv")
 light_mask = 0
 position = Vector2(99.99999, 45.000015)
 scale = Vector2(3.1249998, 1.40625)
+energy = 0.1
 texture = SubResource("GradientTexture2D_dw050")
 
 [node name="SurroundLight" type="PointLight2D" parent="." unique_id=1754320648]
