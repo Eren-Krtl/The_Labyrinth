@@ -43,17 +43,15 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f52ns"]
+light_mode = 1
+
 [sub_resource type="Gradient" id="Gradient_dw050"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jlujv"]
 gradient = SubResource("Gradient_dw050")
 width = 128
 height = 32
-
-[sub_resource type="Gradient" id="Gradient_1jxqw"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_dw050"]
-gradient = SubResource("Gradient_1jxqw")
 
 [sub_resource type="Gradient" id="Gradient_4flbx"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -168,7 +166,9 @@ position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
 [node name="CrankLevel" type="Panel" parent="Camera2D" unique_id=45738975]
+visibility_layer = 2
 z_index = 1
+material = SubResource("CanvasItemMaterial_f52ns")
 offset_left = -100.0
 offset_top = 500.0
 offset_right = 100.0
@@ -183,13 +183,6 @@ offset_bottom = 37.0
 max_value = 2.0
 step = 0.0
 texture_progress = SubResource("GradientTexture2D_jlujv")
-
-[node name="PointLight2D" type="PointLight2D" parent="Camera2D/CrankLevel" unique_id=677935802]
-light_mask = 0
-position = Vector2(99.99999, 45.000015)
-scale = Vector2(3.1249998, 1.40625)
-energy = 0.1
-texture = SubResource("GradientTexture2D_dw050")
 
 [node name="SurroundLight" type="PointLight2D" parent="." unique_id=1754320648]
 shadow_enabled = true
