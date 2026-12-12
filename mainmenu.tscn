@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cbatvln1v8e2d"]
+
+[ext_resource type="Script" uid="uid://cxqw72gpvp2br" path="res://mainmenu.gd" id="1_cmhrf"]
+[ext_resource type="Texture2D" uid="uid://ciiyb7ykba5kt" path="res://png-text(1).png" id="2_at6rn"]
+[ext_resource type="Texture2D" uid="uid://c1lhdgeyb4fkd" path="res://png-text.png" id="3_dihg0"]
+[ext_resource type="Texture2D" uid="uid://bbqkt6263vj6u" path="res://png-text(2).png" id="4_rqglp"]
+[ext_resource type="Texture2D" uid="uid://c166ok5iuwqn7" path="res://png-text(3).png" id="5_0y70q"]
+[ext_resource type="Texture2D" uid="uid://yt6gph3v4sll" path="res://png-text(4).png" id="6_qrn07"]
+[ext_resource type="Texture2D" uid="uid://b5td2w4rgqcj0" path="res://png-text(5).png" id="7_lidg2"]
+[ext_resource type="Texture2D" uid="uid://dadmowedn87ds" path="res://abstract-background-dark-red-black-bright-dark-gradient_1065176-4811-551051085.jpg" id="8_dihg0"]
+[ext_resource type="PackedScene" uid="uid://dgv1hhqj53gcx" path="res://fadetransition.tscn" id="9_rqglp"]
+
+[node name="mainmenu" type="Node2D" unique_id=1685055855]
+script = ExtResource("1_cmhrf")
+
+[node name="buttonmanager" type="Control" parent="." unique_id=893725250]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="TextureButton" parent="buttonmanager" unique_id=445085326]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 71.0
+offset_right = 501.0
+offset_bottom = 258.0
+texture_normal = ExtResource("2_at6rn")
+texture_hover = ExtResource("3_dihg0")
+stretch_mode = 0
+
+[node name="option" type="TextureButton" parent="buttonmanager" unique_id=1794438252]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 372.0
+offset_right = 429.0
+offset_bottom = 551.0
+texture_normal = ExtResource("4_rqglp")
+texture_hover = ExtResource("5_0y70q")
+stretch_mode = 0
+
+[node name="quit" type="TextureButton" parent="buttonmanager" unique_id=1907383103]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 648.0
+offset_right = 376.0
+offset_bottom = 829.0
+texture_normal = ExtResource("6_qrn07")
+texture_hover = ExtResource("7_lidg2")
+stretch_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1805638277]
+show_behind_parent = true
+position = Vector2(449.00012, 451)
+scale = Vector2(1.4392971, 2.1546762)
+texture = ExtResource("8_dihg0")
+
+[node name="Fade_transition" parent="." unique_id=1773225712 instance=ExtResource("9_rqglp")]
+visible = false
+
+[node name="fadetimer" type="Timer" parent="Fade_transition" unique_id=2070843461]
+
+[connection signal="pressed" from="buttonmanager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="buttonmanager/option" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="buttonmanager/quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Fade_transition/fadetimer" to="." method="_on_fadetimer_timeout"]

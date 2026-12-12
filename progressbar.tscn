@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://2ljdoutvcgja"]
+
+[ext_resource type="Texture2D" uid="uid://cb17e1ix8ivbh" path="res://OIP-290915135.jpg" id="1_ywvti"]
+[ext_resource type="Texture2D" uid="uid://boqljrec0vxpl" path="res://3638982-2185440486.jpg" id="2_lokh0"]
+[ext_resource type="Script" uid="uid://geaipny4vwtr" path="res://texture_progress_bar.gd" id="3_lokh0"]
+
+[node name="healthbar" type="Node2D" unique_id=1670280126]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=289944533]
+offset_right = 1086.0
+offset_bottom = 146.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_ywvti")
+texture_progress = ExtResource("2_lokh0")
+script = ExtResource("3_lokh0")
