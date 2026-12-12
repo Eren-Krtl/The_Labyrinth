@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 		CrankTimer -= delta
 		GV.CrankInfo.time = CrankTimer
 		if(CrankTimer <= 0):
-			GP.lever_cranked()
+			GV.lever_cranked()
 			self.queue_free()
 	else:
 		CrankTimer = 2

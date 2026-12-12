@@ -1,6 +1,7 @@
 extends Node
 
 var CrankPac:PackedScene = load("res://crank.tscn")
+var WillPac:PackedScene = load("res://will.tscn")
 
 var CrankInfo = {
 	"canCrank" = false,
@@ -34,3 +35,14 @@ func instantiate_cranks(pos:Vector2):
 	var PreCrank = CrankPac.instantiate()
 	PreCrank.global_position = pos
 	get_tree().current_scene.add_child(PreCrank)
+
+func lever_cranked():
+	GP.TickSecond -= 0.05
+	GP.Camera.position_smoothing_speed /= GP.TickSecond 
+	GP.flicker_lights()
+	randomize_map()
+
+func randomize_map():
+	# randomize the map
+	var NavRegion:NavigationRegion2D = get_tree().current_scene.get_node("NavigationRegion2D")
+	NavRegion.bake_navigation_polygon()

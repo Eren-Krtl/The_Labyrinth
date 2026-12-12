@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c7i5cnenq5m38"]
+
+[ext_resource type="Script" uid="uid://djfo70p21gwrh" path="res://scripts/enemy/will_logic.gd" id="1_a0vhx"]
+[ext_resource type="Texture2D" uid="uid://c7tvvj6n72hnm" path="res://icon.svg" id="2_4r1fm"]
+[ext_resource type="Script" uid="uid://dafs4qn33tah6" path="res://scripts/enemy/states/state_manager.gd" id="3_d4cdg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4r1fm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Will" type="CharacterBody2D" unique_id=371637789]
+script = ExtResource("1_a0vhx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2001880814]
+sprite_frames = SubResource("SpriteFrames_y75q1")
+
+[node name="StateMachine" type="Node2D" parent="." unique_id=1886195877]
+
+[node name="Idle" type="Node2D" parent="StateMachine" unique_id=834815739]
+script = ExtResource("3_d4cdg")
+metadata/_custom_type_script = "uid://dafs4qn33tah6"

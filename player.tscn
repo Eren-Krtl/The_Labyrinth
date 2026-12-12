@@ -160,6 +160,7 @@ LeverProgressBar = NodePath("../Camera2D/CrankLevel/TextureProgressBar")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=436852963]
 process_callback = 0
 position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="CrankLevel" type="Panel" parent="Camera2D" unique_id=45738975]
 offset_left = -100.0
