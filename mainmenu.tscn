@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://cbatvln1v8e2d"]
 
-[ext_resource type="Script" uid="uid://cxqw72gpvp2br" path="res://mainmenu.gd" id="1_cmhrf"]
-[ext_resource type="Texture2D" uid="uid://ciiyb7ykba5kt" path="res://png-text(1).png" id="2_at6rn"]
-[ext_resource type="Texture2D" uid="uid://c1lhdgeyb4fkd" path="res://png-text.png" id="3_dihg0"]
-[ext_resource type="Texture2D" uid="uid://bbqkt6263vj6u" path="res://png-text(2).png" id="4_rqglp"]
-[ext_resource type="Texture2D" uid="uid://c166ok5iuwqn7" path="res://png-text(3).png" id="5_0y70q"]
-[ext_resource type="Texture2D" uid="uid://yt6gph3v4sll" path="res://png-text(4).png" id="6_qrn07"]
-[ext_resource type="Texture2D" uid="uid://b5td2w4rgqcj0" path="res://png-text(5).png" id="7_lidg2"]
-[ext_resource type="Texture2D" uid="uid://dadmowedn87ds" path="res://abstract-background-dark-red-black-bright-dark-gradient_1065176-4811-551051085.jpg" id="8_dihg0"]
+[ext_resource type="Script" uid="uid://cxqw72gpvp2br" path="res://scripts/mainmenu.gd" id="1_cmhrf"]
+[ext_resource type="Texture2D" uid="uid://ciiyb7ykba5kt" path="res://sprites/png-text(1).png" id="2_at6rn"]
+[ext_resource type="Texture2D" uid="uid://c1lhdgeyb4fkd" path="res://sprites/png-text.png" id="3_dihg0"]
+[ext_resource type="Texture2D" uid="uid://bbqkt6263vj6u" path="res://sprites/png-text(2).png" id="4_rqglp"]
+[ext_resource type="Texture2D" uid="uid://c166ok5iuwqn7" path="res://sprites/png-text(3).png" id="5_0y70q"]
+[ext_resource type="Texture2D" uid="uid://yt6gph3v4sll" path="res://sprites/png-text(4).png" id="6_qrn07"]
+[ext_resource type="Texture2D" uid="uid://b5td2w4rgqcj0" path="res://sprites/png-text(5).png" id="7_lidg2"]
+[ext_resource type="Texture2D" uid="uid://dadmowedn87ds" path="res://sprites/abstract-background-dark-red-black-bright-dark-gradient_1065176-4811-551051085.jpg" id="8_dihg0"]
 [ext_resource type="PackedScene" uid="uid://dgv1hhqj53gcx" path="res://fadetransition.tscn" id="9_rqglp"]
+[ext_resource type="Texture2D" path="res://sprites/cobweb_corner.png" id="10_cobweb"]
 
 [node name="mainmenu" type="Node2D" unique_id=1685055855]
 script = ExtResource("1_cmhrf")
@@ -54,6 +55,12 @@ show_behind_parent = true
 position = Vector2(449.00012, 451)
 scale = Vector2(1.4392971, 2.1546762)
 texture = ExtResource("8_dihg0")
+
+[node name="CobwebTopRight" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(820, 120)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("10_cobweb")
 
 [node name="Fade_transition" parent="." unique_id=1773225712 instance=ExtResource("9_rqglp")]
 visible = false
