@@ -36,3 +36,5 @@ func health_logic():
 	if(GP.PStats.Health <= 0):
 		emit_signal("Player_Died")
 		Player_dead = true
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_file("res://game_end.tscn")

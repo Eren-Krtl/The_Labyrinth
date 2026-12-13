@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://2bdjayfrhks5"]
+
+[ext_resource type="Script" uid="uid://crw6lhyeviwad" path="res://scripts/game_won_logic.gd" id="1_glrca"]
+
+[node name="Game_won" type="Node2D" unique_id=1343565225]
+script = ExtResource("1_glrca")
+
+[node name="Panel" type="Panel" parent="." unique_id=836143148]
+offset_left = -42.0
+offset_top = -31.0
+offset_right = 965.0
+offset_bottom = 928.0
+
+[node name="Label" type="Label" parent="." unique_id=1089829166]
+offset_left = 127.0
+offset_top = 115.0
+offset_right = 763.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 71
+text = "You won the game"
+
+[node name="Label" type="Label" parent="Label" unique_id=1259422022]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 114.0
+offset_right = 212.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 48
+text = "With"
+
+[node name="Label" type="Label" parent="Label/Label" unique_id=887161182]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 1.0
+offset_right = 157.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 48
+
+[node name="Label2" type="Label" parent="Label/Label" unique_id=838799751]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 2.0
+offset_right = 434.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 48
+text = "Sanity left"
+
+[node name="Button" type="Button" parent="." unique_id=2138614700]
+offset_left = 323.0
+offset_top = 445.0
+offset_right = 566.0
+offset_bottom = 520.0
+theme_override_font_sizes/font_size = 48
+text = "Play again"
+
+[node name="Button2" type="Button" parent="." unique_id=1652231082]
+offset_left = 206.0
+offset_top = 636.0
+offset_right = 711.0
+offset_bottom = 711.0
+theme_override_font_sizes/font_size = 48
+text = "Return to main menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://vwg2neoh7gs1"]
 
+[ext_resource type="Script" uid="uid://b518ml5tghlgy" path="res://scripts/game_end_logic.gd" id="1_npjxs"]
+
 [node name="Game_End" type="Node2D" unique_id=928015141]
+script = ExtResource("1_npjxs")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=124982695]
 
@@ -32,3 +35,6 @@ offset_right = 674.0
 offset_bottom = 698.0
 theme_override_font_sizes/font_size = 56
 text = "Return to Menu"
+
+[connection signal="pressed" from="CanvasLayer/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="CanvasLayer/ReturnToMainMenu" to="." method="_on_return_to_main_menu_pressed"]

@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://c7i5cnenq5m38"]
 
 [ext_resource type="Script" uid="uid://djfo70p21gwrh" path="res://scripts/enemy/will_logic.gd" id="1_a0vhx"]
-[ext_resource type="Texture2D" uid="uid://c7tvvj6n72hnm" path="res://icon.svg" id="2_4r1fm"]
+[ext_resource type="Texture2D" uid="uid://d0w1top385x03" path="res://sprites/monster.png" id="2_77qs0"]
 [ext_resource type="Script" uid="uid://snu2ptc7n4ko" path="res://scripts/enemy/state_machine_logic.gd" id="3_on7ry"]
 [ext_resource type="Script" uid="uid://c6rop8b65y1tr" path="res://scripts/enemy/states/idle.gd" id="4_on7ry"]
 [ext_resource type="Script" uid="uid://cwbjayu05c148" path="res://scripts/enemy/states/float.gd" id="5_eacey"]
 [ext_resource type="AudioStream" uid="uid://ohawd6542ipa" path="res://sound/normal_music.mp3" id="6_77qs0"]
 [ext_resource type="AudioStream" uid="uid://vnw8x5conar7" path="res://sound/chase_music.mp3" id="6_ehj02"]
+[ext_resource type="Script" uid="uid://dafs4qn33tah6" path="res://scripts/enemy/states/state_manager.gd" id="6_tg7a8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_4r1fm")
+"texture": ExtResource("2_77qs0")
 }],
 "loop": 1,
 "name": &"default",
@@ -20,7 +21,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y75q1"]
-radius = 42.047592
+radius = 31.016125
 
 [node name="Will" type="CharacterBody2D" unique_id=371637789]
 script = ExtResource("1_a0vhx")
@@ -38,6 +39,10 @@ metadata/_custom_type_script = "uid://dafs4qn33tah6"
 
 [node name="float" type="Node" parent="StateMachine" unique_id=368160351]
 script = ExtResource("5_eacey")
+metadata/_custom_type_script = "uid://dafs4qn33tah6"
+
+[node name="stunned" type="Node" parent="StateMachine" unique_id=2043699039]
+script = ExtResource("6_tg7a8")
 metadata/_custom_type_script = "uid://dafs4qn33tah6"
 
 [node name="NavigationAgent" type="NavigationAgent2D" parent="." unique_id=1993397192]

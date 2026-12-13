@@ -3,7 +3,7 @@ extends CharacterBody2D
 var PlayerInRange:bool = false
 var Cranking:bool = false
 
-var CrankTime:float = 2
+var CrankTime:float = 1
 @onready var CrankTimer:float = CrankTime
 
 func _physics_process(delta: float) -> void:
@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 			GV.lever_cranked()
 			self.queue_free()
 	else:
-		CrankTimer = 2
+		CrankTimer = 1
 
 func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("crank")):

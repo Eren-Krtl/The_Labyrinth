@@ -6,7 +6,8 @@ var WillPac:PackedScene = load("res://will.tscn")
 var CrankInfo = {
 	"canCrank" = false,
 	"isCranking" = false,
-	"time" = 2
+	"time" = 2,
+	"progress" = 0
 	}
 
 
@@ -40,6 +41,7 @@ func lever_cranked():
 	GP.TickSecond -= 0.05
 	GP.Camera.position_smoothing_speed /= GP.TickSecond 
 	GP.flicker_lights()
+	CrankInfo.progress += 1
 	randomize_map()
 
 func randomize_map():
