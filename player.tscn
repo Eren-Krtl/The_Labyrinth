@@ -125,8 +125,6 @@ gradient = SubResource("Gradient_bar_under")
 width = 256
 height = 32
 
-=======
->>>>>>> 938f46e (Added the enemy logc the main game loop and added a lose condition)
 [sub_resource type="Gradient" id="Gradient_4flbx"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
