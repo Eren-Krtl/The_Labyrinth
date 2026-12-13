@@ -108,20 +108,20 @@ animations = [{
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f52ns"]
 light_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_dw050"]
-colors = PackedColorArray(0.75, 0.78, 0.84, 1, 0.98, 0.98, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_jlujv"]
-gradient = SubResource("Gradient_dw050")
-width = 256
-height = 32
-
 [sub_resource type="Gradient" id="Gradient_bar_under"]
 colors = PackedColorArray(0.08, 0.08, 0.1, 0.9, 0.12, 0.12, 0.15, 0.9)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bar_under"]
 gradient = SubResource("Gradient_bar_under")
 width = 256
+height = 32
+
+[sub_resource type="Gradient" id="Gradient_dw050"]
+colors = PackedColorArray(0.75, 0.78, 0.84, 1, 0.98, 0.98, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jlujv"]
+gradient = SubResource("Gradient_dw050")
+width = 128
 height = 32
 
 [sub_resource type="Gradient" id="Gradient_4flbx"]
@@ -272,16 +272,6 @@ _data = {
 &"shine_flashlight": SubResource("Animation_n7ghd")
 }
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f52ns"]
-light_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_dw050"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_jlujv"]
-gradient = SubResource("Gradient_dw050")
-width = 128
-height = 32
-
 [sub_resource type="Gradient" id="Gradient_1jxqw"]
 offsets = PackedFloat32Array(0.40955752, 1)
 
@@ -356,7 +346,7 @@ libraries/ = SubResource("AnimationLibrary_b26j0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1121121220]
 
-[node name="CrankLevel" type="Panel" parent="CanvasLayer" unique_id=45738975]
+[node name="CrankLevel" type="Panel" parent="CanvasLayer" unique_id=2021970551]
 visibility_layer = 2
 z_index = 1
 material = SubResource("CanvasItemMaterial_f52ns")
@@ -365,7 +355,7 @@ offset_top = 1000.0
 offset_right = 550.0
 offset_bottom = 1090.0
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/CrankLevel" unique_id=1147443218]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/CrankLevel" unique_id=1809095110]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 5.0
