@@ -56,6 +56,13 @@ position = Vector2(449.00012, 451)
 scale = Vector2(1.4392971, 2.1546762)
 texture = ExtResource("8_dihg0")
 
+[node name="CobwebTopLeft" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(96, 120)
+scale = Vector2(0.32, 0.32)
+flip_h = true
+texture = ExtResource("10_cobweb")
+
 [node name="CobwebTopRight" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.35)
 position = Vector2(820, 120)
