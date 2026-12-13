@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://c3ya15t2h5frn" path="res://scripts/player/player_main_logic.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://csgiifxm2ont1" path="res://sprites/playerdown-Sheet.png" id="2_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://blr1bqt7o8x1v" path="res://sprites/Sprite-0001-Sheet.png" id="2_dw050"]
-[ext_resource type="Texture2D" uid="uid://bmfa5xg1cohex" path="res://sprites/playerleft.png" id="4_sweqy"]
-[ext_resource type="Texture2D" uid="uid://byt8exuv57cj8" path="res://sprites/playerright.png" id="5_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://2i61puhyocpe" path="res://sprites/l;eft stept.png" id="4_b26j0"]
+[ext_resource type="Texture2D" uid="uid://dd1t5nkvdwmm6" path="res://sprites/playerright-Sheet.png" id="5_b26j0"]
 [ext_resource type="Script" uid="uid://d1iih1x5n5p2y" path="res://scripts/player/player_animation_logic.gd" id="6_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://jojb5q08jijl" path="res://sprites/flashlight.png" id="7_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://dvxanrex3pfap" path="res://sprites/Heath_bar_bg.png" id="8_b26j0"]
@@ -33,6 +33,22 @@ region = Rect2(165, 0, 165, 265)
 [sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
 atlas = ExtResource("2_dw050")
 region = Rect2(0, 0, 165, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("4_b26j0")
+region = Rect2(0, 0, 150, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
+atlas = ExtResource("4_b26j0")
+region = Rect2(150, 0, 150, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
+atlas = ExtResource("5_b26j0")
+region = Rect2(0, 0, 150, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
+atlas = ExtResource("5_b26j0")
+region = Rect2(150, 0, 150, 348)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y75q1"]
 animations = [{
@@ -76,7 +92,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_sweqy")
+"texture": SubResource("AtlasTexture_urp6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
 }],
 "loop": 1,
 "name": &"left",
@@ -84,7 +103,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_sweqy")
+"texture": SubResource("AtlasTexture_urp6f")
 }],
 "loop": 1,
 "name": &"left_stop",
@@ -92,7 +111,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_2hs0m")
+"texture": SubResource("AtlasTexture_606se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1c27")
 }],
 "loop": 1,
 "name": &"right",
@@ -100,7 +122,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_2hs0m")
+"texture": SubResource("AtlasTexture_606se")
 }],
 "loop": 1,
 "name": &"right_stop",
@@ -306,15 +328,16 @@ height = 32
 collision_mask = 2
 script = ExtResource("1_onrkg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=593409774 node_paths=PackedStringArray("LeverProgressBar", "HealthProgressBar")]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=593409774 node_paths=PackedStringArray("LeverProgressBar", "HealthProgressBar", "OutOfTenLabel")]
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_y75q1")
 animation = &"right_stop"
 autoplay = "back"
-frame_progress = 0.13347842
+frame_progress = 0.78213066
 script = ExtResource("6_2hs0m")
 LeverProgressBar = NodePath("../CanvasLayer/CrankLevel/TextureProgressBar")
 HealthProgressBar = NodePath("../CanvasLayer/HealtBar/TextureProgressBar")
+OutOfTenLabel = NodePath("../CanvasLayer/HealtBar/Panel/Label")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=436852963]
 process_callback = 0
@@ -384,11 +407,41 @@ value = 10.0
 texture_under = ExtResource("8_b26j0")
 texture_progress = ExtResource("8_dw050")
 
+[node name="Panel" type="Panel" parent="CanvasLayer/HealtBar" unique_id=1590656923]
+layout_mode = 0
+offset_left = -100.0
+offset_right = -40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HealtBar/Panel" unique_id=1567337664]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "0/11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/HealtBar/Panel" unique_id=1065375969]
+visible = false
+layout_mode = 0
+offset_top = 45.0
+offset_right = 150.0
+offset_bottom = 75.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HealtBar/Panel/Panel" unique_id=953305355]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 30.0
+text = "Return to the start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1881370970]
-offset_left = -643.0
-offset_top = -547.0
-offset_right = 1073.0
-offset_bottom = 978.0
+offset_left = -829.0
+offset_top = -552.0
+offset_right = 887.0
+offset_bottom = 973.0
 color = Color(0, 0, 0, 0)
 
 [connection signal="Player_Died" from="." to="AnimatedSprite2D" method="_on_player_died"]

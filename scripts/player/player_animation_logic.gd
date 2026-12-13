@@ -2,6 +2,7 @@ extends AnimatedSprite2D
 
 @export var LeverProgressBar:TextureProgressBar
 @export var HealthProgressBar:TextureProgressBar
+@export var OutOfTenLabel:Label
 
 var player = self.get_parent()
 
@@ -26,6 +27,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	health_bar_logic()
+	lever_list()
 	if(GV.CrankInfo.isCranking == false):
 		LeverProgressBar.value = 2
 	else:
@@ -36,3 +38,9 @@ func health_bar_logic():
 
 func _on_player_died() -> void:
 	GP.AniPlayer.play("game_lost")
+
+func lever_list():
+	var written_text:String = str(GV.CrankInfo.progress) + "/11"
+	OutOfTenLabel.text = written_text
+	if(GV.CrankInfo.progress >= 11):
+		OutOfTenLabel.get_parent().get_node("Panel").visibility = true
