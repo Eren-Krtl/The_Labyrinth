@@ -8,6 +8,7 @@ var AniPlayer:AnimationPlayer
 
 var PStats = {
 	"Speed": 450,
+	"Health": 10,
 	}
 
 var TickSecond:float = 1

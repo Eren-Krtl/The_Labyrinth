@@ -26,7 +26,6 @@ GE="*uid://ditymh43n871d"
 window/size/viewport_width=900
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 

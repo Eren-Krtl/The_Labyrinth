@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+signal Player_Died
+
+var Player_dead:bool = false 
+
 var direction:Vector2 = Vector2.ZERO
 
 func _ready() -> void:
@@ -11,6 +15,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	move_logic()
+	health_logic()
 	flashlight_logic()
 
 func _input(event: InputEvent) -> void:
@@ -25,3 +30,9 @@ func move_logic():
 func flashlight_logic():
 	%Flashlight.look_at(get_global_mouse_position())
 
+func health_logic():
+	if(Player_dead == true):
+		return
+	if(GP.PStats.Health <= 0):
+		emit_signal("Player_Died")
+		Player_dead = true

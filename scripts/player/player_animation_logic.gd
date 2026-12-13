@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 
 @export var LeverProgressBar:TextureProgressBar
+@export var HealthProgressBar:TextureProgressBar
 
 var player = self.get_parent()
 
@@ -12,13 +13,26 @@ var DtoS = {
 	"(1.0, 0.0)": "right",
 	}
 
+var face_direction:Vector2 = Vector2(0.0, 1.0)
+
 func _input(event: InputEvent) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if(direction == Vector2.ZERO):
+		var search:String = DtoS[str(face_direction)] + "_stop"
+		self.animation = search
 	if(abs(direction.x - direction.y) == 1):
 		self.animation = DtoS[str(direction)]
+		face_direction = direction
 
 func _physics_process(delta: float) -> void:
+	health_bar_logic()
 	if(GV.CrankInfo.isCranking == false):
 		LeverProgressBar.value = 2
 	else:
 		LeverProgressBar.value = GV.CrankInfo.time
+
+func health_bar_logic():
+	HealthProgressBar.value = GP.PStats.Health
+
+func _on_player_died() -> void:
+	GP.AniPlayer.play("game_lost")

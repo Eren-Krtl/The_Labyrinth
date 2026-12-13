@@ -19,6 +19,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y75q1"]
+radius = 42.047592
+
 [node name="Will" type="CharacterBody2D" unique_id=371637789]
 script = ExtResource("1_a0vhx")
 
@@ -47,3 +50,11 @@ stream = ExtResource("6_77qs0")
 [node name="ChaseMusic" type="AudioStreamPlayer" parent="." unique_id=217704762]
 stream = ExtResource("6_ehj02")
 volume_db = 10.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1378061147]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1697207130]
+shape = SubResource("CircleShape2D_y75q1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
