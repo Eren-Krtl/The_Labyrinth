@@ -105,7 +105,6 @@ animations = [{
 "speed": 5.0
 }]
 
-<<<<<<< HEAD
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f52ns"]
 light_mode = 1
 
