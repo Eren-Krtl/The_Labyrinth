@@ -310,7 +310,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
-<<<<<<< HEAD
 [node name="CrankLevel" type="Panel" parent="Camera2D" unique_id=45738975]
 visibility_layer = 2
 z_index = 1
@@ -331,8 +330,6 @@ step = 0.0
 texture_under = SubResource("GradientTexture2D_bar_under")
 texture_progress = SubResource("GradientTexture2D_jlujv")
 
-=======
->>>>>>> 938f46e (Added the enemy logc the main game loop and added a lose condition)
 [node name="SurroundLight" type="PointLight2D" parent="." unique_id=1754320648]
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_y75q1")
